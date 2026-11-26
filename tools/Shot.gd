@@ -33,6 +33,9 @@ const SETTLE := 150
 ## огня. `frames` продлевает ожидание: пробе, которая после нажатия что-то СЧИТАЕТ, полутора
 ## секунд мало. Кадры отсчитываются от появления сцены, снимок берётся на последнем.
 const SCRIPTED := {
+	"59_handoff": {"keys": [[20, KEY_E], [20, KEY_ENTER], [116, KEY_CTRL]],
+		"hold": [KEY_W, 40, 80], "frames": 120},
+	"60_chains": {"keys": [[30, KEY_E], [105, KEY_ENTER]], "frames": 108},
 	"57_recovery": {"keys": [[110, KEY_F]], "frames": 150},
 	"58_checkpoints": {"keys": [[30, KEY_E]], "frames": 120},
 	"55_composition": {"hold": [KEY_W, 20, 140], "frames": 150},

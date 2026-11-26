@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://probes/59_handoff/device.gd" id="script"]
+
+[sub_resource type="BoxShape3D" id="r1"]
+size = Vector3(1.8, 1, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="r2"]
+albedo_color = Color(0.65,0.4,0.2, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r3"]
+size = Vector3(1.8, 0.7, 2.4)
+material = SubResource("r2")
+
+[sub_resource type="StandardMaterial3D" id="r4"]
+albedo_color = Color(0.15,0.2,0.25, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r5"]
+size = Vector3(0.3, 0.3, 2.0)
+material = SubResource("r4")
+
+[sub_resource type="StandardMaterial3D" id="BeamMaterial"]
+albedo_color = Color(1, 0.8, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BeamMesh"]
+size = Vector3(0.045, 0.045, 1)
+material = SubResource("BeamMaterial")
+
+[node name="Device" type="CharacterBody3D"]
+script = ExtResource("script")
+collision_layer = 4
+collision_mask = 1
+mobile = false
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("r1")
+
+[node name="Visual" type="Node3D" parent="."]
+
+
+[node name="Chassis" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r3")
+
+[node name="Barrel" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.8, -0.8)
+mesh = SubResource("r5")
+
+[node name="Label" type="Label3D" parent="Visual"]
+position = Vector3(0, 2.5, 0)
+text = "ПУШКА"
+font_size = 42
+pixel_size = 0.008
+billboard = 1
+
+[node name="Seat" type="Marker3D" parent="."]
+position = Vector3(0, 0.6, 0.3)
+
+[node name="Beam" type="MeshInstance3D" parent="Visual"]
+mesh = SubResource("BeamMesh")
+visible = false

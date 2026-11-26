@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="r1"]
+albedo_color = Color(0.19,0.29,0.36, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r2"]
+size = Vector3(18, 1, 14)
+material = SubResource("r1")
+
+[sub_resource type="BoxShape3D" id="r3"]
+size = Vector3(18, 1, 14)
+
+[sub_resource type="StandardMaterial3D" id="r4"]
+albedo_color = Color(0.7,0.43,0.2, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r5"]
+size = Vector3(2.8, 0.06, 2)
+material = SubResource("r4")
+
+[sub_resource type="BoxShape3D" id="r6"]
+size = Vector3(2.8, 0.06, 2)
+
+[sub_resource type="StandardMaterial3D" id="r7"]
+albedo_color = Color(0.65,0.7,0.72, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r8"]
+size = Vector3(0.08, 0.03, 4)
+material = SubResource("r7")
+
+[sub_resource type="BoxShape3D" id="r9"]
+size = Vector3(0.08, 0.03, 4)
+
+[sub_resource type="StandardMaterial3D" id="r10"]
+albedo_color = Color(0.7,0.43,0.2, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r11"]
+size = Vector3(2.8, 0.06, 2)
+material = SubResource("r10")
+
+[sub_resource type="BoxShape3D" id="r12"]
+size = Vector3(2.8, 0.06, 2)
+
+[sub_resource type="StandardMaterial3D" id="r13"]
+albedo_color = Color(0.65,0.7,0.72, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r14"]
+size = Vector3(0.08, 0.03, 4)
+material = SubResource("r13")
+
+[sub_resource type="BoxShape3D" id="r15"]
+size = Vector3(0.08, 0.03, 4)
+
+[sub_resource type="StandardMaterial3D" id="r16"]
+albedo_color = Color(0.7,0.43,0.2, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r17"]
+size = Vector3(2.8, 0.06, 2)
+material = SubResource("r16")
+
+[sub_resource type="BoxShape3D" id="r18"]
+size = Vector3(2.8, 0.06, 2)
+
+[sub_resource type="StandardMaterial3D" id="r19"]
+albedo_color = Color(0.65,0.7,0.72, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="r20"]
+size = Vector3(0.08, 0.03, 4)
+material = SubResource("r19")
+
+[sub_resource type="BoxShape3D" id="r21"]
+size = Vector3(0.08, 0.03, 4)
+
+[node name="Course" type="Node3D"]
+
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+collision_layer = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r2")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("r3")
+
+[node name="Source0" type="Node3D" parent="."]
+position = Vector3(-4, 0.03, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Source0"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r5")
+
+
+[node name="Guide0" type="Node3D" parent="."]
+position = Vector3(-4, 0.015, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Guide0"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r8")
+
+
+[node name="SourceLabel0" type="Label3D" parent="."]
+position = Vector3(-4, 0.7, 4.5)
+text = "1"
+font_size = 42
+pixel_size = 0.008
+billboard = 1
+
+[node name="Source1" type="Node3D" parent="."]
+position = Vector3(0, 0.03, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Source1"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r11")
+
+
+[node name="Guide1" type="Node3D" parent="."]
+position = Vector3(0, 0.015, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Guide1"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r14")
+
+
+[node name="SourceLabel1" type="Label3D" parent="."]
+position = Vector3(0, 0.7, 4.5)
+text = "2"
+font_size = 42
+pixel_size = 0.008
+billboard = 1
+
+[node name="Source2" type="Node3D" parent="."]
+position = Vector3(4, 0.03, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Source2"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r17")
+
+
+[node name="Guide2" type="Node3D" parent="."]
+position = Vector3(4, 0.015, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Guide2"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r20")
+
+
+[node name="SourceLabel2" type="Label3D" parent="."]
+position = Vector3(4, 0.7, 4.5)
+text = "3"
+font_size = 42
+pixel_size = 0.008
+billboard = 1
