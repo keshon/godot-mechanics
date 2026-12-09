@@ -38,6 +38,6 @@
 процедурной волной из пробы 22, и проба 24.
 
 
-`probes/53_animation/assets/AnimationLibrary_Godot_Standard.glb` — модель и анимации
+`AnimationLibrary_Godot_Standard.glb` в `assets/` проб 53, 62 и 68 — модель и анимации
 [Quaternius](https://quaternius.com/) (CC0). Лицензия лежит рядом с GLB;
 пайплайн импорта описан в заметке пробы 53.

@@ -1,0 +1,98 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://probes/62_combat/presentation.gd" id="script"]
+[sub_resource type="StandardMaterial3D" id="glow"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_color = Color(0.12, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.08, 0.6, 1, 1)
+emission_energy_multiplier = 2.0
+[sub_resource type="StandardMaterial3D" id="gold"]
+shading_mode = 0
+albedo_color = Color(1, 0.65, 0.08, 1)
+[sub_resource type="TorusMesh" id="ring"]
+inner_radius = 0.88
+outer_radius = 1.0
+rings = 32
+ring_segments = 6
+[sub_resource type="BoxMesh" id="beam"]
+size = Vector3(1, 1, 1)
+[sub_resource type="SphereMesh" id="spark"]
+radius = 0.06
+height = 0.12
+radial_segments = 4
+rings = 2
+[sub_resource type="PrismMesh" id="crystal"]
+size = Vector3(0.8, 2, 0.8)
+[sub_resource type="StandardMaterial3D" id="danger"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.1, 0.03, 0.7)
+[node name="Presentation" type="Node3D"]
+script = ExtResource("script")
+[node name="Charge" type="MeshInstance3D" parent="."]
+mesh = SubResource("ring")
+material_override = SubResource("gold")
+[node name="Shock" type="MeshInstance3D" parent="."]
+mesh = SubResource("ring")
+material_override = SubResource("glow")
+[node name="Beam" type="MeshInstance3D" parent="."]
+mesh = SubResource("beam")
+material_override = SubResource("glow")
+[node name="Sparks" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 48
+lifetime = 0.65
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("spark")
+material_override = SubResource("gold")
+direction = Vector3(0, 1, 0)
+spread = 75.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+[node name="CoreLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.4, 0.08, 1)
+omni_range = 9.0
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 1.2, -9)
+[node name="Portal" type="MeshInstance3D" parent="Exit"]
+mesh = SubResource("crystal")
+material_override = SubResource("glow")
+[node name="Label" type="Label3D" parent="Exit"]
+position = Vector3(0, 2, 0)
+text = "ВЫХОД"
+font_size = 48
+billboard = 1
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 5
+[node name="Flash" type="ColorRect" parent="Overlay"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 0)
+
+[node name="EnemyBeam" type="MeshInstance3D" parent="."]
+mesh = SubResource("beam")
+material_override = SubResource("danger")
+
+[node name="Trail0" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.25
+mesh = SubResource("spark")
+material_override = SubResource("glow")
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.6
+
+[node name="Trail1" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.25
+mesh = SubResource("spark")
+material_override = SubResource("glow")
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.6

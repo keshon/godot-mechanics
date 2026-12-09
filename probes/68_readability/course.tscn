@@ -1,0 +1,579 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="r1"]
+albedo_color = Color(0.19,0.26,0.32, 1)
+
+[sub_resource type="BoxMesh" id="r2"]
+size = Vector3(22, 1, 24)
+
+[sub_resource type="BoxShape3D" id="r3"]
+size = Vector3(22, 1, 24)
+
+[sub_resource type="StandardMaterial3D" id="r4"]
+albedo_color = Color(0.4,0.45,0.5, 1)
+
+[sub_resource type="BoxMesh" id="r5"]
+size = Vector3(1.3, 2.4, 2.0)
+
+[sub_resource type="BoxShape3D" id="r6"]
+size = Vector3(1.3, 2.4, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="r7"]
+albedo_color = Color(0.3,0.37,0.42, 1)
+
+[sub_resource type="BoxMesh" id="r8"]
+size = Vector3(22, 2, 1)
+
+[sub_resource type="BoxShape3D" id="r9"]
+size = Vector3(22, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="r10"]
+albedo_color = Color(0.32,0.4,0.45, 1)
+
+[sub_resource type="BoxMesh" id="r11"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxShape3D" id="r12"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="StandardMaterial3D" id="r13"]
+albedo_color = Color(0.32,0.4,0.45, 1)
+
+[sub_resource type="BoxMesh" id="r14"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="BoxShape3D" id="r15"]
+size = Vector3(1, 3, 1)
+
+[sub_resource type="StandardMaterial3D" id="tilemat"]
+albedo_color = Color(0.13, 0.19, 0.23, 1)
+roughness = 0.85
+[sub_resource type="BoxMesh" id="tile"]
+size = Vector3(1.9, 0.05, 1.9)
+[sub_resource type="StandardMaterial3D" id="rune"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.65, 0.8, 1)
+[sub_resource type="BoxMesh" id="strip"]
+size = Vector3(0.06, 0.07, 18)
+[sub_resource type="PrismMesh" id="shard"]
+size = Vector3(0.7, 2.5, 0.7)
+[node name="Course" type="Node3D"]
+
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r2")
+material_override = SubResource("r1")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("r3")
+
+[node name="Cover" type="StaticBody3D" parent="."]
+position = Vector3(-5, 1.2, -1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Cover"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r5")
+material_override = SubResource("r4")
+
+[node name="Collision" type="CollisionShape3D" parent="Cover"]
+shape = SubResource("r6")
+
+[node name="Back" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Back"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r8")
+material_override = SubResource("r7")
+
+[node name="Collision" type="CollisionShape3D" parent="Back"]
+shape = SubResource("r9")
+
+[node name="Pillar-9" type="StaticBody3D" parent="."]
+position = Vector3(-9, 1.5, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar-9"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r11")
+material_override = SubResource("r10")
+
+[node name="Collision" type="CollisionShape3D" parent="Pillar-9"]
+shape = SubResource("r12")
+
+[node name="Pillar9" type="StaticBody3D" parent="."]
+position = Vector3(9, 1.5, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar9"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("r14")
+material_override = SubResource("r13")
+
+[node name="Collision" type="CollisionShape3D" parent="Pillar9"]
+shape = SubResource("r15")
+
+[node name="Tile-4_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_-4" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_-2" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_0" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_1" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_2" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-4_3" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_-4" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_-2" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_0" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_1" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_2" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-3_3" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_-4" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_-2" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_0" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_1" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_2" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-2_3" type="MeshInstance3D" parent="."]
+position = Vector3(-4, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_-4" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_-2" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_0" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_2" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-2, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_-5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_-4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_-3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_-2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile0_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_-4" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_-2" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_0" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_1" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_2" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile1_3" type="MeshInstance3D" parent="."]
+position = Vector3(2, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_-5" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_-4" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_-3" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_-2" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_-1" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_0" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_1" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_2" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile2_3" type="MeshInstance3D" parent="."]
+position = Vector3(4, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_-5" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_-4" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_-3" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_-2" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_-1" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_0" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_1" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_2" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile3_3" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_-5" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, -10)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_-4" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, -8)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_-3" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, -6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_-2" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, -4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_-1" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, -2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_0" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, 0)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_1" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, 2)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_2" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, 4)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Tile4_3" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0.005, 6)
+mesh = SubResource("tile")
+material_override = SubResource("tilemat")
+
+[node name="Inlay-7" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 0.04, -2)
+mesh = SubResource("strip")
+material_override = SubResource("rune")
+
+[node name="Crystal-7_-8" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 1.25, -8)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Crystal-7_-4" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 1.25, -4)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Crystal-7_0" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 1.25, 0)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Crystal-7_4" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 1.25, 4)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Inlay7" type="MeshInstance3D" parent="."]
+position = Vector3(7, 0.04, -2)
+mesh = SubResource("strip")
+material_override = SubResource("rune")
+
+[node name="Crystal7_-8" type="MeshInstance3D" parent="."]
+position = Vector3(7, 1.25, -8)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Crystal7_-4" type="MeshInstance3D" parent="."]
+position = Vector3(7, 1.25, -4)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Crystal7_0" type="MeshInstance3D" parent="."]
+position = Vector3(7, 1.25, 0)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")
+
+[node name="Crystal7_4" type="MeshInstance3D" parent="."]
+position = Vector3(7, 1.25, 4)
+rotation_degrees = Vector3(0, 45, 12)
+mesh = SubResource("shard")
+material_override = SubResource("rune")

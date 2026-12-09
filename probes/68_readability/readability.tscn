@@ -1,0 +1,265 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://probes/68_readability/style.gd" id="style"]
+[ext_resource type="Shader" path="res://probes/68_readability/post.gdshader" id="post"]
+
+
+[ext_resource type="PackedScene" path="res://probes/68_readability/enemy.tscn" id="enemy"]
+
+
+[ext_resource type="Script" path="res://probes/68_readability/readability.gd" id="rig"]
+
+
+[ext_resource type="PackedScene" path="res://probes/68_readability/player.tscn" id="player"]
+
+[ext_resource type="PackedScene" path="res://probes/68_readability/course.tscn" id="course"]
+
+[ext_resource type="PackedScene" path="res://probes/68_readability/presentation.tscn" id="presentation"]
+
+[sub_resource type="ProceduralSkyMaterial" id="r1"]
+sky_top_color = Color(0.10, 0.20, 0.3, 1)
+sky_horizon_color = Color(0.55, 0.68, 0.72, 1)
+ground_horizon_color = Color(0.55, 0.68, 0.72, 1)
+
+[sub_resource type="Sky" id="r2"]
+sky_material = SubResource("r1")
+
+[sub_resource type="Environment" id="r3"]
+background_mode = 1
+background_color = Color(0.018, 0.012, 0.055, 1)
+sky = SubResource("r2")
+ambient_light_source = 3
+ambient_light_color = Color(0.34, 0.26, 0.65, 1)
+ambient_light_energy = 0.65
+glow_enabled = true
+tonemap_mode = 2
+
+[sub_resource type="ShaderMaterial" id="PostMaterial"]
+shader = ExtResource("post")
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+emission_enabled = true
+emission = Color(0.7, 0.4, 0.05, 1)
+[sub_resource type="CylinderMesh" id="BeaconMesh"]
+top_radius = 0
+bottom_radius = 0.6
+height = 1.1
+radial_segments = 4
+material = SubResource("Gold")
+[sub_resource type="StandardMaterial3D" id="Ember"]
+albedo_color = Color(1, 0.3, 0.1, 0.6)
+emission_enabled = true
+emission = Color(1, 0.2, 0.05, 1)
+transparency = 1
+shading_mode = 0
+[sub_resource type="SphereMesh" id="EffectMesh"]
+radius = 0.45
+height = 0.9
+radial_segments = 8
+rings = 4
+material = SubResource("Ember")
+
+[node name="Readability" type="Node3D"]
+process_physics_priority = -20
+script = ExtResource("rig")
+
+[node name="Course" parent="." instance=ExtResource("course")]
+
+
+[node name="Player1" parent="." instance=ExtResource("player")]
+position = Vector3(-1, 0.1, 5)
+tint = Color(1, 0.55, 0.2, 1)
+
+[node name="Player2" parent="." instance=ExtResource("player")]
+position = Vector3(1, 0.1, 5)
+tint = Color(0.2, 0.75, 1, 1)
+caption = "P2"
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("r3")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -25, 0)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.85
+shadow_enabled = true
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+
+[node name="Left" type="SubViewportContainer" parent="Ui"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+stretch = true
+mouse_filter = 2
+
+[node name="View" type="SubViewport" parent="Ui/Left"]
+size = Vector2i(640, 720)
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="Ui/Left/View"]
+current = true
+fov = 65.0
+near = 0.05
+far = 150.0
+
+[node name="Right" type="SubViewportContainer" parent="Ui"]
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch = true
+mouse_filter = 2
+
+[node name="View" type="SubViewport" parent="Ui/Right"]
+size = Vector2i(640, 720)
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="Ui/Right/View"]
+current = true
+fov = 65.0
+near = 0.05
+far = 150.0
+
+[node name="Divider" type="ColorRect" parent="Ui"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = 2.0
+color = Color(0.04, 0.07, 0.1, 1)
+mouse_filter = 2
+
+[node name="Info" type="RichTextLabel" parent="Ui"]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 1250.0
+offset_bottom = -18.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+scroll_active = false
+
+
+
+[node name="Enemy" parent="." instance=ExtResource("enemy")]
+position = Vector3(0, 0, -3)
+
+[node name="Style" type="Node" parent="."]
+script = ExtResource("style")
+[node name="Beacon" type="Node3D" parent="."]
+position = Vector3(5, 0.05, 1)
+[node name="Mesh" type="MeshInstance3D" parent="Beacon"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("BeaconMesh")
+[node name="Label" type="Label3D" parent="Beacon"]
+position = Vector3(0, 2, 0)
+text = "ПРЕДМЕТ / E"
+font_size = 40
+pixel_size = 0.008
+billboard = 1
+[node name="Effects" type="Node3D" parent="."]
+position = Vector3(0, 0, -3)
+
+[node name="Post" type="CanvasLayer" parent="Ui/Left/View"]
+[node name="Screen" type="ColorRect" parent="Ui/Left/View/Post"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+material = SubResource("PostMaterial")
+
+[node name="Post" type="CanvasLayer" parent="Ui/Right/View"]
+[node name="Screen" type="ColorRect" parent="Ui/Right/View/Post"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+material = SubResource("PostMaterial")
+
+[node name="NativeLeft" type="Control" parent="Ui"]
+anchor_left = 0.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Player1" type="Label" parent="Ui/NativeLeft"]
+mouse_filter = 2
+text = "Player1"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Player2" type="Label" parent="Ui/NativeLeft"]
+mouse_filter = 2
+text = "Player2"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Threat" type="Label" parent="Ui/NativeLeft"]
+mouse_filter = 2
+text = "Threat"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Item" type="Label" parent="Ui/NativeLeft"]
+mouse_filter = 2
+text = "ПРЕДМЕТ"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="NativeRight" type="Control" parent="Ui"]
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Player1" type="Label" parent="Ui/NativeRight"]
+mouse_filter = 2
+text = "Player1"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Player2" type="Label" parent="Ui/NativeRight"]
+mouse_filter = 2
+text = "Player2"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Threat" type="Label" parent="Ui/NativeRight"]
+mouse_filter = 2
+text = "Threat"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Item" type="Label" parent="Ui/NativeRight"]
+mouse_filter = 2
+text = "ПРЕДМЕТ"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Presentation" parent="." instance=ExtResource("presentation")]
